@@ -138,14 +138,14 @@ The GIF encoder has no dependencies and is about 360 lines. It picks a separate 
 
 ### Publishing a new version
 
-Bump `version` in `package.json` and commit it. Then tag the commit and push the tag:
+Bump `version` in `package.json` and push the commit. Then either open the Actions tab, pick **Release**, and press **Run workflow**, or tag the commit yourself:
 
 ```sh
 git tag v1.0.1
 git push origin v1.0.1
 ```
 
-A GitHub Action builds the three zips and posts them on the Releases page. The download links above always point at the newest release.
+Either way, a GitHub Action builds the three zips and posts them on the Releases page. The download links above always point at the newest release.
 
 ## Not affiliated with X
 

@@ -1,10 +1,13 @@
-# Builds the Chrome, Firefox and Safari zips and publishes them as a GitHub Release
-# whenever a version tag (v1.2.3) is pushed.
+# Builds the Chrome, Firefox and Safari zips and publishes them as a GitHub Release.
+#
+# Runs when a version tag (v1.2.3) is pushed, or by hand from the Actions tab
+# ("Run workflow"), in which case it releases the version in package.json.
 name: Release
 
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,13 +22,15 @@ jobs:
         with:
           node-version: 22
 
-      - name: Check the tag matches package.json
+      - name: Work out the version
+        id: version
         run: |
           version="v$(node -p "require('./package.json').version")"
-          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$version" != "$GITHUB_REF_NAME" ]; then
             echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
             exit 1
           fi
+          echo "tag=$version" >> "$GITHUB_OUTPUT"
 
       - name: Build
         run: node build.mjs
@@ -33,12 +38,14 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
           else
-            gh release create "$GITHUB_REF_NAME" dist/*.zip \
-              --title "GIF Saver for X $GITHUB_REF_NAME" \
+            gh release create "$TAG" dist/*.zip \
+              --target "$GITHUB_SHA" \
+              --title "GIF Saver for X $TAG" \
               --notes-file .github/release-notes.md \
               --generate-notes
           fi
