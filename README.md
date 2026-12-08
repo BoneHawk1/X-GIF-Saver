@@ -6,9 +6,9 @@ Save GIFs from X as actual `.gif` files.
 
 X doesn't keep GIFs as GIFs. When someone posts one, X turns it into a short looping MP4, which is why "Save image" never works on them. This extension puts two small buttons on every GIF you see on x.com: **GIF** and **MP4**. Click one and the file goes to your Downloads folder.
 
-![Screenshot of a post on X with the GIF and MP4 buttons in the top-right corner of the GIF](docs/preview.png)
+![Demo: zooming in on the GIF and MP4 buttons in the top-right corner of a GIF on X, then clicking GIF until it says Saved](docs/demo.gif)
 
-<sub>The buttons sit in the top-right corner of each GIF. Post and GIF by [Mi Hao 2Cute (@iAmNihao2Cute)](https://x.com/iAmNihao2Cute), used here as an example.</sub>
+<sub>The buttons sit in the top-right corner of each GIF. Example post by [@irlmafuyu666](https://x.com/irlmafuyu666), quoting a GIF posted by [@shinypotato___](https://x.com/shinypotato___).</sub>
 
 ## Download
 
