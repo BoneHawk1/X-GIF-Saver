@@ -1,0 +1,82 @@
+.xgs-host {
+  isolation: isolate;
+}
+
+.xgs-bar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 50;
+  display: flex;
+  gap: 4px;
+  pointer-events: auto;
+  font: 700 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  opacity: 0.9;
+  transition: opacity 120ms ease;
+}
+
+.xgs-bar:hover {
+  opacity: 1;
+}
+
+.xgs-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(15, 20, 25, 0.78);
+  color: #fff;
+  font: inherit;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.xgs-btn:hover {
+  background: rgba(15, 20, 25, 0.92);
+}
+
+.xgs-btn:focus-visible {
+  box-shadow: 0 0 0 2px #1d9bf0;
+}
+
+.xgs-btn[disabled] {
+  cursor: progress;
+}
+
+.xgs-btn.xgs-done {
+  background: rgba(0, 135, 90, 0.9);
+}
+
+.xgs-btn.xgs-error {
+  background: rgba(200, 30, 45, 0.9);
+}
+
+.xgs-btn svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.xgs-btn.xgs-mp4 {
+  font-weight: 600;
+}
+
+.xgs-hidden-video {
+  position: fixed !important;
+  left: -10000px !important;
+  top: 0 !important;
+  width: 2px !important;
+  height: 2px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

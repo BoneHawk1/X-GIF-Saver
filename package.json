@@ -1,0 +1,10 @@
+{
+  "name": "gif-saver-for-x",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser extension (Chrome, Firefox, Safari) that saves GIFs from X as .gif or .mp4",
+  "scripts": {
+    "icons": "node tools/make-icons.cjs",
+    "build": "node build.mjs"
+  }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GIF Saver for X</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-48.png" alt="" width="28" height="28">
+    <h1>GIF Saver for X</h1>
+  </header>
+
+  <section id="perm" class="perm" hidden>
+    <p>Allow access to x.com and X's media server so the save buttons can appear.</p>
+    <button id="grant" type="button">Allow access</button>
+  </section>
+
+  <p class="hint">Open any post with a GIF and use the <strong>GIF</strong> or <strong>MP4</strong> button in its top-right corner.</p>
+
+  <form id="settings">
+    <label>
+      <span>GIF width</span>
+      <select name="gifWidth">
+        <option value="320">320 px (smallest file)</option>
+        <option value="480">480 px</option>
+        <option value="640">640 px</option>
+        <option value="0">Original size</option>
+      </select>
+    </label>
+    <label>
+      <span>Frame rate</span>
+      <select name="fps">
+        <option value="10">10 fps</option>
+        <option value="15">15 fps</option>
+        <option value="20">20 fps</option>
+        <option value="25">25 fps (smoothest)</option>
+      </select>
+    </label>
+    <label class="check">
+      <input type="checkbox" name="showMp4">
+      <span>Also show an MP4 button (original, smaller file)</span>
+    </label>
+  </form>
+  <p id="status" class="status" aria-live="polite"></p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
