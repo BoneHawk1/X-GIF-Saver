@@ -1,56 +1,152 @@
+_This README was written by Claude, Anthropic's AI model._
+
 # GIF Saver for X
 
-A browser extension for Chrome, Firefox and Safari that adds **GIF** and **MP4** save buttons to every GIF on x.com (and twitter.com).
+Save GIFs from X as actual `.gif` files.
 
-- **GIF** – converts the clip into a real, looping `.gif` file, right in your browser. Nothing is uploaded anywhere.
-- **MP4** – saves the original file X serves. It's smaller and looks better. On X, GIFs are actually stored as short MP4 videos.
+X doesn't keep GIFs as GIFs. When someone posts one, X turns it into a short looping MP4, which is why "Save image" never works on them. This extension puts two small buttons on every GIF you see on x.com: **GIF** and **MP4**. Click one and the file goes to your Downloads folder.
 
-Files are named after the post, e.g. `someuser-1866000000000000001.gif`.
+![Screenshot: the GIF and MP4 buttons in the top-right corner of a GIF](docs/preview.png)
 
-The toolbar icon opens settings: GIF width (320 / 480 / 640 / original), frame rate (10–25 fps), and whether to show the MP4 button.
+<sub>The buttons sit in the top-right corner of each GIF. (Screenshot taken on a test page.)</sub>
+
+## Download
+
+Get the latest version from the [Releases page](https://github.com/BoneHawk1/X-GIF-Saver/releases/latest). There's one zip per browser:
+
+| Browser | Download |
+| --- | --- |
+| Chrome, Edge, Brave, Arc | [gif-saver-for-x-chrome.zip](https://github.com/BoneHawk1/X-GIF-Saver/releases/latest/download/gif-saver-for-x-chrome.zip) |
+| Firefox 128 or newer | [gif-saver-for-x-firefox.zip](https://github.com/BoneHawk1/X-GIF-Saver/releases/latest/download/gif-saver-for-x-firefox.zip) |
+| Safari on Mac, iPhone, iPad | [gif-saver-for-x-safari.zip](https://github.com/BoneHawk1/X-GIF-Saver/releases/latest/download/gif-saver-for-x-safari.zip) |
+
+It isn't in the Chrome Web Store or on Firefox Add-ons, so you install it by hand. That takes about a minute.
 
 ## Install
 
-Pre-built packages are in `dist/`: `gif-saver-for-x-<browser>-1.0.0.zip`, plus unzipped folders.
+### Chrome, Edge, Brave and Arc
 
-### Chrome, Edge, Brave, Arc
-1. Unzip `gif-saver-for-x-chrome-1.0.0.zip`, or use the `dist/chrome` folder.
-2. Go to `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and pick the folder.
+1. Download the Chrome zip and unzip it. Keep the folder somewhere you won't clean up later, because the browser loads the extension from it.
+2. Go to `chrome://extensions` (in Edge, `edge://extensions`).
+3. Turn on **Developer mode**. The switch is in the top-right corner in Chrome and in the left sidebar in Edge.
+4. Click **Load unpacked** and choose the unzipped folder, the one with `manifest.json` inside.
+5. Optional: pin it from the puzzle-piece menu so the settings are one click away.
 
-### Firefox (128 or newer)
-- **Try it out:** go to `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…**, and pick `dist/firefox/manifest.json` or the Firefox zip. Temporary add-ons are removed when Firefox restarts.
-- **Keep it installed:** upload the Firefox zip to [addons.mozilla.org](https://addons.mozilla.org/developers/) as an *unlisted* add-on. Mozilla signs it for free, and you install the signed `.xpi` you get back.
-- If the buttons don't appear, click the extension's toolbar icon and press **Allow access**. Firefox sometimes asks for site access separately.
+Chrome may warn you about developer-mode extensions when it starts. That happens with anything installed outside the Web Store, and you can dismiss it.
 
-### Safari (macOS, and iOS/iPadOS)
-Safari extensions have to be wrapped in an app with Xcode on a Mac:
-1. Install Xcode from the App Store.
-2. Run:
+### Firefox
+
+Firefox only keeps signed extensions after a restart, so you have two choices.
+
+To try it out, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and pick the Firefox zip. It works until you close Firefox.
+
+To keep it installed, get it signed by Mozilla. It's free:
+
+1. Sign in at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/).
+2. Choose **Submit a New Add-on**, then **On your own** (this keeps it unlisted).
+3. Upload the Firefox zip. Mozilla usually signs it within a few minutes and gives you an `.xpi` file. Open that file in Firefox to install it.
+
+If you're uploading your own fork, change the `id` under `browser_specific_settings` in `build.mjs` first. Mozilla won't sign two add-ons with the same ID.
+
+If the buttons don't show up, click the extension's icon in the toolbar and press **Allow access**. Firefox sometimes asks for site access separately from the install.
+
+### Safari
+
+Apple only runs Safari extensions that are packaged inside an app. You need a Mac with Xcode (free in the App Store) to do that once.
+
+1. Unzip the Safari zip.
+2. Open Terminal and run this, pointing at the folder you just unzipped:
    ```sh
-   xcrun safari-web-extension-converter dist/safari --app-name "GIF Saver for X"
+   xcrun safari-web-extension-converter ~/Downloads/gif-saver-for-x-safari --app-name "GIF Saver for X"
    ```
-3. Xcode opens the generated project. Choose the macOS target (or iOS) and press **Run**.
-4. In Safari: **Settings → Advanced →** check **Show features for web developers**. Then **Develop → Allow Unsigned Extensions**. You need to repeat this each time Safari restarts.
-5. In **Settings → Extensions**, enable **GIF Saver for X** and allow it on x.com.
+3. Xcode opens the new project. Pick the macOS scheme at the top of the window and press Run (⌘R). A small app window opens, and you can close it.
+4. In Safari, turn on **Allow unsigned extensions**. On recent versions it's in Settings > Developer. On older ones, turn on "Show features for web developers" under Settings > Advanced, then use the Develop menu. Safari turns this off when it quits, so you'll need to redo this step after each restart unless you sign the app with an Apple developer account.
+5. Open Safari Settings > Extensions, tick **GIF Saver for X**, and allow it on x.com.
 
-## Build from source
+For iPhone or iPad, pick the iOS scheme in step 3 and run it on your device. Then turn it on under Settings > Apps > Safari > Extensions.
+
+## How to use it
+
+1. Open [x.com](https://x.com) and scroll to a post with a GIF. They're the ones with the small "GIF" label.
+2. Look for the **GIF** and **MP4** buttons in the top-right corner of the GIF.
+3. Click **GIF** for a real `.gif` file. The button counts up to 100% while it converts, then says "Saved".
+4. Click **MP4** for the original video file X stores. It saves right away.
+
+Files are named after the post they came from, like `username-1866000000000000001.gif`, so you can always find the source again.
+
+### GIF or MP4?
+
+GIF works pretty much everywhere: Discord, forums, old chat apps, image editors, slide decks. The catch is size, since GIF is a 1987 format and a few seconds of video can easily be several megabytes.
+
+MP4 is the file X actually serves. It's smaller and looks better, and most phones and messaging apps play it like a GIF. If you're reposting to X, use the MP4. X converts uploaded GIFs to video anyway.
+
+## Settings
+
+Click the extension's icon in your browser toolbar. You can change:
+
+- GIF width: 320, 480 (the default) or 640 pixels, or the original size. Narrower GIFs are much smaller files.
+- Frame rate: 10, 15 (the default), 20 or 25 frames per second.
+- Whether the MP4 button shows up at all.
+
+Changes take effect immediately, without reloading the page.
+
+## Troubleshooting
+
+### I don't see any buttons
+
+Reload the X tab after installing. On Firefox and Safari, check that the extension is allowed on x.com (click its toolbar icon). Only GIFs get buttons. Regular videos don't.
+
+### The GIF is huge
+
+Set the width to 320 or the frame rate to 10 in settings, or use the MP4 button instead.
+
+### A button says "Failed"
+
+Hover over it to see why. Usually the post was deleted or the download dropped. Reload the page and try again.
+
+## Privacy
+
+The extension doesn't collect or send any data, and there's no server behind it. The conversion to GIF happens inside your browser. The only thing it downloads is the GIF's video file from X's own media server (video.twimg.com), which is the same file your browser was already playing.
+
+It asks for these permissions:
+
+- Access to x.com and twitter.com, to add the buttons
+- Access to video.twimg.com, to download the clip
+- Storage, to remember your settings
+
+## Build it yourself
+
+You need Node.js 18 or newer and the `zip` command. There are no packages to install.
 
 ```sh
-npm run icons   # optional: re-render the icons from tools/icon.svg (needs Playwright)
-npm run build   # writes dist/chrome, dist/firefox, dist/safari and the zips
+git clone https://github.com/BoneHawk1/X-GIF-Saver.git
+cd X-GIF-Saver
+npm run build
 ```
 
-## How it works
+This puts a ready-to-load folder and a zip for each browser in `dist/`.
 
-| File | Role |
+| File | What it does |
 | --- | --- |
-| `src/content.js` | Finds GIF videos on the page (`video.twimg.com/tweet_video/…`), adds the buttons, converts and saves |
-| `src/gif-encoder.js` | Self-contained animated-GIF encoder (median-cut palettes, frame-diff transparency, LZW) |
-| `src/background.js` | Downloads the MP4 from `video.twimg.com` using the extension's host permission |
-| `src/popup.*` | Settings |
-| `build.mjs` | Generates each browser's `manifest.json`: Chrome/Safari use a service worker, Firefox uses background scripts |
+| `src/content.js` | Finds GIFs on the page, adds the buttons, runs the conversion and saves the file |
+| `src/gif-encoder.js` | The GIF encoder |
+| `src/background.js` | Downloads the video from video.twimg.com |
+| `src/popup.html`, `popup.js`, `popup.css` | The settings panel |
+| `build.mjs` | Writes each browser's `manifest.json` and builds the zips |
 
-Permissions: `storage` for settings, plus access to x.com / twitter.com (to show the buttons) and video.twimg.com (to download the clip). No data is collected or sent anywhere.
+The GIF encoder has no dependencies and is about 360 lines. It picks a separate 256-color palette for each frame and leaves out pixels that didn't change since the previous frame, which keeps files a good deal smaller.
 
-If X changes its page layout, the button placement in `hostFor()` in `content.js` is the place to adjust.
+### Publishing a new version
+
+Bump `version` in `package.json` and commit it. Then tag the commit and push the tag:
+
+```sh
+git tag v1.0.1
+git push origin v1.0.1
+```
+
+A GitHub Action builds the three zips and posts them on the Releases page. The download links above always point at the newest release.
+
+## Not affiliated with X
+
+This is an independent project. X Corp. doesn't make or endorse it. X and Twitter are trademarks of X Corp.

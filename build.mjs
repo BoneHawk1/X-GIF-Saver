@@ -53,7 +53,7 @@ const targets = {
     background: { scripts: ['background.js'] },
     browser_specific_settings: {
       gecko: {
-        id: 'gif-saver-for-x@example.com',
+        id: 'x-gif-saver@bonehawk1',
         strict_min_version: '128.0',
         data_collection_permissions: { required: ['none'] },
       },
@@ -70,7 +70,7 @@ for (const [name, manifest] of Object.entries(targets)) {
   const out = path.join(dist, name);
   fs.cpSync(src, out, { recursive: true });
   fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-  const zip = path.join(dist, `gif-saver-for-x-${name}-${version}.zip`);
+  const zip = path.join(dist, `gif-saver-for-x-${name}.zip`);
   execFileSync('zip', ['-qr', '-X', zip, '.'], { cwd: out });
   console.log(`built ${path.relative(root, out)}  ->  ${path.relative(root, zip)}`);
 }

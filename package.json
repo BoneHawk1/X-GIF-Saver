@@ -6,5 +6,10 @@
   "scripts": {
     "icons": "node tools/make-icons.cjs",
     "build": "node build.mjs"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BoneHawk1/X-GIF-Saver.git"
+  },
+  "homepage": "https://github.com/BoneHawk1/X-GIF-Saver#readme"
 }
